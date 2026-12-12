@@ -140,16 +140,35 @@ Install dependencies:
 npm install
 ```
 
-Create the frontend environment file if required by the application.
-
-For example:
+For local development, `client/.env.development` supplies these values automatically. For Vercel, configure both variables in the project's Environment Variables settings and redeploy:
 
 ```env
-VITE_API_URL=http://localhost:5000
-VITE_SOCKET_URL=http://localhost:5000
+VITE_API_URL=https://your-render-service.onrender.com
+VITE_SOCKET_URL=https://your-render-service.onrender.com
 ```
 
-Use the exact environment variable names expected by your frontend code.
+Set the API base URL without an `/api` suffix; the client adds the route path. The Socket.IO URL is the Render service origin.
+
+### Deployment environment variables
+
+On Render, configure:
+
+```env
+NODE_ENV=production
+MONGO_URI=<your MongoDB Atlas connection string>
+CLIENT_URL=https://<your-vercel-project>.vercel.app
+```
+
+Render supplies `PORT` to the Node service; the server listens on `process.env.PORT` (with 5000 as the local fallback). If you use multiple fixed Vercel frontend origins, put their exact origins in `CLIENT_URL`, comma-separated.
+
+On Vercel, configure:
+
+```env
+VITE_API_URL=https://<your-render-service>.onrender.com
+VITE_SOCKET_URL=https://<your-render-service>.onrender.com
+```
+
+Vite embeds these `VITE_*` values at build time. Set them for each Vercel environment you deploy and trigger a new deployment after changing them.
 
 Start the frontend:
 
