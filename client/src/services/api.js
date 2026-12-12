@@ -1,4 +1,8 @@
-const baseUrl = import.meta.env.VITE_API_URL?.trim().replace(/\/+$/, '');
+import { normalizeApiBase } from './apiUrl';
+
+const baseUrl = import.meta.env.VITE_API_URL
+  ? normalizeApiBase(import.meta.env.VITE_API_URL)
+  : '';
 
 export async function createQuiz(data) {
   if (!baseUrl) throw new Error('VITE_API_URL is not configured for this frontend build.');

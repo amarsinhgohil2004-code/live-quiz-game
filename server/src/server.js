@@ -31,6 +31,17 @@ app.use(errorHandler);
 sockets(io);
 
 const port = Number(process.env.PORT) || 5000;
-connectDatabase(process.env.MONGO_URI).finally(() => {
+async function startServer() {
+  const databaseConnected = await connectDatabase(process.env.MONGO_URI);
+  if (process.env.NODE_ENV === 'production' && !databaseConnected) {
+    console.error('Production startup stopped: MongoDB must be connected; refusing to use in-memory quiz state.');
+    process.exitCode = 1;
+    return;
+  }
   server.listen(port, () => console.log(`QuizArena server listening on ${port}`));
+}
+
+startServer().catch(error => {
+  console.error('Server startup failed:', error.message);
+  process.exitCode = 1;
 });
