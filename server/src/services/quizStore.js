@@ -1,5 +1,6 @@
+const { randomInt } = require('node:crypto');
 const mongoose = require('mongoose'); const Quiz = require('../models/Quiz'); const Player = require('../models/Player'); const Answer = require('../models/Answer');
-const rooms = new Map(); const code = () => Math.random().toString(36).slice(2, 8).toUpperCase();
+const rooms = new Map(); const code = () => Array.from({ length: 6 }, () => randomInt(36).toString(36)).join('').toUpperCase();
 const rank = room => [...room.players.values()].sort((a,b) => b.score-a.score || b.correctAnswers-a.correctAnswers || a.joinedAt-b.joinedAt).map((p,i) => ({ rank:i+1, playerId:p.playerId, name:p.name, score:p.score, correctAnswers:p.correctAnswers, connected:p.connected }));
 const safeQuestion = (room, reveal=false) => { const q=room.questions[room.index]; return q ? { text:q.text, options:q.options, index:room.index, total:room.questions.length, endsAt:room.endsAt, ...(reveal ? { correctOption:q.correctOption } : {}) } : null; };
 async function persistPlayer(room,p) { if (room.dbId) Player.updateOne({ quizId:room.dbId, playerId:p.playerId }, { $set:{name:p.name,score:p.score,correctAnswers:p.correctAnswers,connected:p.connected}, $setOnInsert:{joinedAt:p.joinedAt} }, {upsert:true}).catch(e=>console.error('Player persistence:',e.message)); }

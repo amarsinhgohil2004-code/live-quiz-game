@@ -112,9 +112,11 @@ Add your environment variables:
 ```env
 PORT=5000
 MONGO_URI=your_mongodb_connection_string
-CLIENT_URL=http://localhost:5173
+CLIENT_URL=http://localhost:5173,http://127.0.0.1:5173,http://172.17.96.1:5173
 NODE_ENV=development
 ```
+
+In development the server allows these three Vite origins by default. In production, set `NODE_ENV=production` and set `CLIENT_URL` to the comma-separated list of exact deployed frontend origins (for example, `https://quiz.example.com`). Express API requests, OPTIONS preflights, Socket.IO polling, and WebSocket upgrades use this same allowlist; CORS is not configured with `*`.
 
 Replace `your_mongodb_connection_string` with your MongoDB Atlas connection string.
 
