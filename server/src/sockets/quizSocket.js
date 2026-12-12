@@ -44,7 +44,13 @@ function register(io) {
       questionEndsAt: new Date(room.endsAt),
     });
     io.to(room.quizCode).emit('quiz:question', {
-      question: safeQuestion(room), leaderboard: rank(room),
+      quizCode: room.quizCode,
+      room: publicRoom(room),
+      question: safeQuestion(room),
+      leaderboard: rank(room),
+      startedAt: room.startedAt,
+      endsAt: room.endsAt,
+      totalTime: TIMER_MS / 1000,
     });
     broadcastRoom(room);
     room.timer = setTimeout(() => closeQuestion(room), TIMER_MS);
