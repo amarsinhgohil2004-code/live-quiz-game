@@ -3,14 +3,16 @@ const QuizContext = createContext(null);
 export function QuizProvider({ children }) {
   const [session, setSession] = useState(() => {
     try {
-      return JSON.parse(localStorage.getItem("qa-session")) || null;
+      return JSON.parse(sessionStorage.getItem("qa-session") || localStorage.getItem("qa-session")) || null;
     } catch {
       return null;
     }
   });
   const saveSession = (v) => {
     setSession(v);
-    localStorage.setItem("qa-session", JSON.stringify(v));
+    const serialized = JSON.stringify(v);
+    try { sessionStorage.setItem("qa-session", serialized); } catch {}
+    try { localStorage.setItem("qa-session", serialized); } catch {}
   };
   return (
     <QuizContext.Provider value={{ session, saveSession }}>

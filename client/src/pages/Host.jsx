@@ -47,7 +47,9 @@ export default function Host() {
   useEffect(() => {
     if (!created) return;
     const room = data => { if (data.quizCode === created.quizCode) { setLive(data); setPlayers(data.players || []); } };
-    const joined = data => setPlayers(data.players || []);
+    const joined = data => {
+      if (data.quizCode === created.quizCode) setPlayers(data.players || []);
+    };
     const board = data => setPlayers(data.leaderboard || []);
     const ended = data => setPlayers(data.leaderboard || []);
     const questionEnded = data => setStats(data.stats);
