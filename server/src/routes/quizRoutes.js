@@ -1,0 +1,1 @@
+const router=require('express').Router();const c=require('../controllers/quizController');router.post('/',c.create);router.get('/:quizCode/leaderboard',c.leaderboard);router.get('/:quizCode',c.get);module.exports=router;

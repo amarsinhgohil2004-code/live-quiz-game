@@ -1,0 +1,2 @@
+import {Link} from 'react-router-dom';import {Zap} from 'lucide-react';
+export default function Layout({children}){return <div className="app-shell"><header className="topbar"><Link className="brand" to="/"><span className="brand-mark"><Zap size={19} fill="currentColor"/></span>Quiz<span>Arena</span></Link><div className="top-note"><i/> Live quiz platform</div><a className="github-note" href="https://socket.io/" target="_blank" rel="noreferrer">Real-time multiplayer</a></header><main>{children}</main><footer>Made for curious minds <span>·</span> QuizArena</footer></div>}
